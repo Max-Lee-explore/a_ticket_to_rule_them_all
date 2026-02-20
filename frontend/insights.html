@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Mark Six Toolkit - AI Insights</title>
+    <link rel="stylesheet" href="./css/common.css?v=20260220d" />
+  </head>
+  <body>
+    <header>
+      <div class="header-row">
+        <nav>
+          <a href="./index.html" data-i18n="nav_dashboard">Dashboard</a>
+          <a href="./ticket.html" data-i18n="nav_ticket">Ticket Builder</a>
+          <a href="./strategy.html" data-i18n="nav_strategy">Strategy Lab</a>
+          <a class="active" href="./insights.html" data-i18n="nav_insights">AI Insights</a>
+        </nav>
+        <div class="header-controls">
+          <button id="langToggleBtn" class="lang-btn" type="button">EN</button>
+        </div>
+      </div>
+      <div class="site-title" data-i18n="site_brand">財富自由智能好幫手！六合彩頭獎神預測！</div>
+      <div id="healthStatus" class="health">API: checking...</div>
+    </header>
+    <main>
+      <div class="layout-insights-top">
+        <div class="card insights-emphasis">
+          <h2 data-i18n="insights_title">AI Insights</h2>
+          <h3 data-i18n="insights_ai_recommend_title">AI 推薦號碼</h3>
+          <label data-i18n="insights_ai_model">AI model</label>
+          <select id="aiModel">
+            <option value="google/gemini-3-flash-preview" data-i18n="ai_model_gemini_flash">Gemini 3 Flash</option>
+            <option value="google/gemini-3-pro-preview" data-i18n="ai_model_gemini_pro">Gemini 3 Pro</option>
+            <option value="anthropic/claude-opus-4.6" data-i18n="ai_model_claude_opus">Claude Opus 4.6</option>
+            <option value="x-ai/grok-4.1-fast" data-i18n="ai_model_grok">Grok 4.1 Fast</option>
+            <option value="openai/gpt-5.2" data-i18n="ai_model_gpt52">GPT 5.2</option>
+            <option value="minimax/minimax-m2.5" data-i18n="ai_model_minimax">MiniMax M2.5</option>
+            <option value="moonshotai/kimi-k2.5" data-i18n="ai_model_kimi">Kimi K2.5</option>
+            <option value="deepseek/deepseek-v3.2" data-i18n="ai_model_deepseek">DeepSeek V3.2</option>
+            <option value="qwen/qwen3-235b-a22b-2507" data-i18n="ai_model_qwen">Qwen3 235B</option>
+          </select>
+          <button id="analyzeBtn" data-i18n="insights_analyze">Analyze</button>
+          <div id="aiRecommendVisual" class="number-panel"></div>
+          <div id="aiBullets"></div>
+          <div id="aiRiskNotes" class="muted"></div>
+
+          <h3 id="mysticSectionTitle" data-i18n="insights_mystic_title">科學與玄學結合</h3>
+          <p class="muted" id="mysticSectionDesc" data-i18n="insights_mystic_desc">三組號碼，每組附數據與玄學結合的說明。</p>
+          <div class="mystic-optional-fields">
+            <p class="muted small" data-i18n="insights_mystic_birth_optional">選填：購買者出生年月、時辰，供玄學參考；未填則以請求當下時辰或其他玄學變量分析。</p>
+            <div class="form-row mystic-birth-row">
+              <label data-i18n="insights_mystic_birth_year">出生年</label>
+              <input id="mysticBirthYear" type="number" min="1920" max="2015" placeholder="例 1985" />
+              <label data-i18n="insights_mystic_birth_month">月</label>
+              <input id="mysticBirthMonth" type="number" min="1" max="12" placeholder="1-12" />
+              <label data-i18n="insights_mystic_birth_day">日</label>
+              <input id="mysticBirthDay" type="number" min="1" max="31" placeholder="1-31" />
+            </div>
+            <div class="form-row">
+              <label data-i18n="insights_mystic_birth_shi_chen">出生時辰</label>
+              <select id="mysticBirthShiChen">
+                <option value="">-- 不填 --</option>
+                <option value="子">子時 23:00-01:00</option>
+                <option value="丑">丑時 01:00-03:00</option>
+                <option value="寅">寅時 03:00-05:00</option>
+                <option value="卯">卯時 05:00-07:00</option>
+                <option value="辰">辰時 07:00-09:00</option>
+                <option value="巳">巳時 09:00-11:00</option>
+                <option value="午">午時 11:00-13:00</option>
+                <option value="未">未時 13:00-15:00</option>
+                <option value="申">申時 15:00-17:00</option>
+                <option value="酉">酉時 17:00-19:00</option>
+                <option value="戌">戌時 19:00-21:00</option>
+                <option value="亥">亥時 21:00-23:00</option>
+              </select>
+            </div>
+          </div>
+          <button id="mysticBtn" type="button" data-i18n="insights_mystic_btn">取得玄學推薦</button>
+          <div id="mysticStatus" class="muted small"></div>
+          <div id="mysticSets" class="mystic-sets"></div>
+        </div>
+
+        <div class="card insights-compact">
+          <h3 data-i18n="insights_settings_title">分析設定</h3>
+          <p class="muted" data-i18n="strategy_data_source">使用官方歷史攪珠資料（自動更新）</p>
+          <button id="refreshHistoryBtn" type="button" data-i18n="strategy_refresh">更新最新攪珠資料</button>
+          <div id="historyStatus" class="health"></div>
+          <label data-i18n="insights_draw_limit">Draw limit for collected history analysis</label>
+          <input id="drawLimitRange" type="range" min="1" max="100" value="30" />
+          <input id="drawLimitInput" type="number" min="1" value="30" />
+          <div id="drawLimitHint" class="health"></div>
+          <label class="inline-check"
+            ><input id="useAllDraws" type="checkbox" /> <span data-i18n="insights_use_all">Use all collected draws</span></label
+          >
+          <label data-i18n="strategy_recent_draws">最新期數預覽（期號 / 日期 / 號碼）</label>
+          <pre id="historyPreview"></pre>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3 data-i18n="insights_frequency">Frequency</h3>
+          <div id="freqVisual" class="number-panel"></div>
+          <div id="freqOutput" class="muted"></div>
+          <div id="freqChart" class="insights-chart" aria-label="Frequency distribution chart"></div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="insights_odd_even">Odd/Even</h3>
+          <div id="omissionVisual" class="number-panel"></div>
+          <div id="oddEvenOutput" class="muted"></div>
+          <div id="oddEvenChart" class="insights-chart" aria-label="Odd/even distribution chart"></div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="insights_algo_title">算法推薦（基於歷史數據）</h3>
+          <div id="algoRecommendations"></div>
+          <p id="algoConsensusNote" class="muted"></p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3 data-i18n="insights_hot_cold_title">Hot & Cold Streaks</h3>
+          <div id="hotColdPanel" class="number-panel"></div>
+          <div id="hotColdOutput" class="muted"></div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="insights_pair_affinity_title">Pair Affinity (top pairs)</h3>
+          <div id="pairAffinityOutput" class="muted"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="insights_context">Collected History Context (All Pages)</h3>
+        <div id="historyContextOutput" class="muted"></div>
+      </div>
+    </main>
+    <footer class="app-footer">
+      Created by <a href="https://github.com/Max-Lee-explore/a_ticket_to_rule_them_all" target="_blank" rel="noopener noreferrer">Max Lee</a>
+    </footer>
+    <script src="./js/i18n.js?v=20260220d"></script>
+    <script src="./js/app.js?v=20260220d"></script>
+    <script src="./js/insights.js?v=20260220d"></script>
+  </body>
+</html>

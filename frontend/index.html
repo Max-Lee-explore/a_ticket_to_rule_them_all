@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Mark Six Toolkit - Dashboard</title>
+    <link rel="stylesheet" href="./css/common.css?v=20260220a" />
+  </head>
+  <body>
+    <header>
+      <div class="header-row">
+        <nav>
+          <a class="active" href="./index.html" data-i18n="nav_dashboard">Dashboard</a>
+          <a href="./ticket.html" data-i18n="nav_ticket">Ticket Builder</a>
+          <a href="./strategy.html" data-i18n="nav_strategy">Strategy Lab</a>
+          <a href="./insights.html" data-i18n="nav_insights">AI Insights</a>
+        </nav>
+        <div class="header-controls">
+          <button id="langToggleBtn" class="lang-btn" type="button">EN</button>
+        </div>
+      </div>
+      <div class="site-title" data-i18n="site_brand">財富自由智能好幫手！六合彩頭獎神預測！</div>
+      <div id="healthStatus" class="health">API: checking...</div>
+    </header>
+    <main>
+      <div class="card">
+        <h1 data-i18n="dashboard_title">AI Mark Six Toolkit</h1>
+        <p data-i18n="dashboard_desc">
+          Rule-accurate Mark Six calculations with scientific analytics and an
+          AI explanation layer.
+        </p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3 data-i18n="dashboard_ticket_title">Ticket Builder</h3>
+          <p data-i18n="dashboard_ticket_desc">Single/Multiple/Banker line counts and full vs partial cost.</p>
+          <a href="./ticket.html" data-i18n="dashboard_ticket_cta">Open tool</a>
+        </div>
+        <div class="card">
+          <h3 data-i18n="dashboard_strategy_title">Strategy Lab</h3>
+          <p data-i18n="dashboard_strategy_desc">Run frequency and omission strategies on your own draw history.</p>
+          <a href="./strategy.html" data-i18n="dashboard_strategy_cta">Run backtests</a>
+        </div>
+        <div class="card">
+          <h3 data-i18n="dashboard_ai_title">AI Insights</h3>
+          <p data-i18n="dashboard_ai_desc">Generate explainers from validated statistics and baselines.</p>
+          <a href="./insights.html" data-i18n="dashboard_ai_cta">Open insights</a>
+        </div>
+      </div>
+    </main>
+    <footer class="app-footer">
+      Created by <a href="https://github.com/Max-Lee-explore/a_ticket_to_rule_them_all" target="_blank" rel="noopener noreferrer">Max Lee</a>
+    </footer>
+    <script src="./js/i18n.js?v=20260220a"></script>
+    <script src="./js/app.js?v=20260220a"></script>
+  </body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Mark Six Toolkit - Ticket Builder</title>
+    <link rel="stylesheet" href="./css/common.css?v=20260220c" />
+  </head>
+  <body>
+    <header>
+      <div class="header-row">
+        <nav>
+          <a href="./index.html" data-i18n="nav_dashboard">Dashboard</a>
+          <a class="active" href="./ticket.html" data-i18n="nav_ticket">Ticket Builder</a>
+          <a href="./strategy.html" data-i18n="nav_strategy">Strategy Lab</a>
+          <a href="./insights.html" data-i18n="nav_insights">AI Insights</a>
+        </nav>
+        <div class="header-controls">
+          <button id="langToggleBtn" class="lang-btn" type="button">EN</button>
+        </div>
+      </div>
+      <div class="site-title" data-i18n="site_brand">財富自由智能好幫手！六合彩頭獎神預測！</div>
+      <div id="healthStatus" class="health">API: checking...</div>
+    </header>
+    <main>
+      <div class="layout-two">
+        <div class="card">
+          <h2 data-i18n="ticket_title">Ticket Builder</h2>
+          <div class="form-grid">
+            <div>
+              <label data-i18n="ticket_entry_type">Entry type</label>
+              <select id="entryType">
+                <option value="single" data-i18n="entry_single">single</option>
+                <option value="multiple" data-i18n="entry_multiple">multiple</option>
+                <option value="banker" data-i18n="entry_banker">banker</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="ticket_stake">Stake per line</label>
+              <select id="stake">
+                <option value="10" data-i18n="ticket_stake_full">10 (Full Unit)</option>
+                <option value="5" data-i18n="ticket_stake_half">5 (Half Unit)</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="ticket_draws">Consecutive draws</label>
+              <input id="draws" type="number" value="1" min="1" />
+            </div>
+          </div>
+
+          <label data-i18n="ticket_numbers">Numbers (single/multiple)</label>
+          <input id="numbers" value="1,2,3,4,5,6,7" />
+
+          <label data-i18n="ticket_bankers">Bankers (banker only)</label>
+          <input id="bankers" value="1,2" />
+
+          <label data-i18n="ticket_legs">Legs (banker only)</label>
+          <input id="legs" value="3,4,5,6,7" />
+
+          <button id="calcBtn" data-i18n="ticket_calc">Calculate</button>
+          <p class="muted" data-i18n="ticket_tip">Tip: numbers should be comma-separated.</p>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="ticket_result">Result</h3>
+          <pre id="output"></pre>
+          <div id="ticketVisual" class="number-panel"></div>
+          <div id="ticketPager" class="pager-controls" hidden>
+            <button id="ticketPrevBtn" type="button" data-i18n="ticket_prev">上一頁</button>
+            <span id="ticketPageInfo" class="muted">第 1 / 1 頁</span>
+            <button id="ticketNextBtn" type="button" data-i18n="ticket_next">下一頁</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="app-footer">
+      Created by <a href="https://github.com/Max-Lee-explore/a_ticket_to_rule_them_all" target="_blank" rel="noopener noreferrer">Max Lee</a>
+    </footer>
+    <script src="./js/i18n.js?v=20260220c"></script>
+    <script src="./js/app.js?v=20260220c"></script>
+    <script src="./js/ticket.js?v=20260220c"></script>
+  </body>
+</html>

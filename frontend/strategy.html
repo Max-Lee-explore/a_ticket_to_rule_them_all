@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Mark Six Toolkit - Strategy Lab</title>
+    <link rel="stylesheet" href="./css/common.css?v=20260220a" />
+  </head>
+  <body>
+    <header>
+      <div class="header-row">
+        <nav>
+          <a href="./index.html" data-i18n="nav_dashboard">Dashboard</a>
+          <a href="./ticket.html" data-i18n="nav_ticket">Ticket Builder</a>
+          <a class="active" href="./strategy.html" data-i18n="nav_strategy">Strategy Lab</a>
+          <a href="./insights.html" data-i18n="nav_insights">AI Insights</a>
+        </nav>
+        <div class="header-controls">
+          <button id="langToggleBtn" class="lang-btn" type="button">EN</button>
+        </div>
+      </div>
+      <div class="site-title" data-i18n="site_brand">財富自由智能好幫手！六合彩頭獎神預測！</div>
+      <div id="healthStatus" class="health">API: checking...</div>
+    </header>
+    <main>
+      <div class="layout-two">
+        <div class="card">
+          <h2 data-i18n="strategy_title">Strategy Lab</h2>
+          <p class="muted" data-i18n="strategy_data_source">使用官方歷史攪珠資料（自動更新）</p>
+
+          <div class="number-panel">
+            <strong data-i18n="strategy_guide_title">使用教學（先看）</strong>
+            <ul class="muted">
+              <li data-i18n="strategy_guide_step_1">先按「更新最新攪珠資料」，再選擇回看歷史期數。</li>
+              <li data-i18n="strategy_guide_step_2">熱號頻率：偏向近期常出現的號碼；遺漏回補：偏向較久未開出的號碼。</li>
+              <li data-i18n="strategy_guide_step_3">回看窗口越大，策略越穩定但反應較慢；越小則更敏感。</li>
+              <li data-i18n="strategy_guide_step_4">執行回測後，重點看平均命中與最近5輪命中，作為比較依據。</li>
+            </ul>
+          </div>
+
+          <button id="refreshHistoryBtn" type="button" data-i18n="strategy_refresh">更新最新攪珠資料</button>
+          <div id="historyStatus" class="health"></div>
+
+          <label data-i18n="strategy_draw_limit">資料範圍期數（歷史樣本）</label>
+          <input id="drawLimitRange" type="range" min="1" max="100" value="30" />
+          <input id="drawLimitInput" type="number" min="1" value="30" />
+          <label class="inline-check"
+            ><input id="useAllDraws" type="checkbox" /> <span data-i18n="insights_use_all">Use all collected draws</span></label
+          >
+          <div id="drawLimitHint" class="health"></div>
+
+          <label data-i18n="strategy_recent_draws">最新期數預覽（期號 / 日期 / 號碼）</label>
+          <pre id="historyPreview"></pre>
+
+          <div class="form-grid">
+            <div>
+              <label data-i18n="strategy_strategy">Strategy</label>
+              <select id="strategy">
+                <option value="frequency" data-i18n="strategy_frequency">frequency</option>
+                <option value="omission" data-i18n="strategy_omission">omission</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="strategy_lookback">策略窗口期數（每輪回看）</label>
+              <input id="lookback" type="number" value="5" min="5" />
+            </div>
+          </div>
+          <button id="runBtn" data-i18n="strategy_run">Run Backtest</button>
+          <button id="autoCompareBtn" type="button" data-i18n="strategy_auto_compare">
+            一鍵自動比較（熱號 vs 遺漏 + lookback 5/10/20）
+          </button>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="strategy_result">Result</h3>
+          <p class="muted" data-i18n="strategy_result_hint">
+            解讀建議：平均命中越高越好；同時留意最近5輪是否過度波動，避免只看單次結果。
+          </p>
+          <div id="strategyVisual" class="number-panel"></div>
+          <pre id="output"></pre>
+          <h3 data-i18n="strategy_compare_title">Auto Compare</h3>
+          <pre id="compareOutput"></pre>
+          <h3 data-i18n="strategy_ai_title">AI 分析</h3>
+          <label data-i18n="insights_ai_model">AI model</label>
+          <select id="strategyAiModel">
+            <option value="google/gemini-3-flash-preview" data-i18n="ai_model_gemini_flash">Gemini 3 Flash</option>
+            <option value="google/gemini-3-pro-preview" data-i18n="ai_model_gemini_pro">Gemini 3 Pro</option>
+            <option value="anthropic/claude-opus-4.6" data-i18n="ai_model_claude_opus">Claude Opus 4.6</option>
+            <option value="x-ai/grok-4.1-fast" data-i18n="ai_model_grok">Grok 4.1 Fast</option>
+            <option value="openai/gpt-5.2" data-i18n="ai_model_gpt52">GPT 5.2</option>
+            <option value="minimax/minimax-m2.5" data-i18n="ai_model_minimax">MiniMax M2.5</option>
+            <option value="moonshotai/kimi-k2.5" data-i18n="ai_model_kimi">Kimi K2.5</option>
+            <option value="deepseek/deepseek-v3.2" data-i18n="ai_model_deepseek">DeepSeek V3.2</option>
+            <option value="qwen/qwen3-235b-a22b-2507" data-i18n="ai_model_qwen">Qwen3 235B</option>
+          </select>
+          <button id="runStrategyAiBtn" type="button" disabled data-i18n="strategy_ai_run">
+            執行 AI 分析
+          </button>
+          <div id="strategyAiStatus" class="health"></div>
+          <div id="strategyAiBullets"></div>
+        </div>
+      </div>
+    </main>
+    <footer class="app-footer">
+      Created by <a href="https://github.com/Max-Lee-explore/a_ticket_to_rule_them_all" target="_blank" rel="noopener noreferrer">Max Lee</a>
+    </footer>
+    <script src="./js/i18n.js?v=20260220a"></script>
+    <script src="./js/app.js?v=20260220a"></script>
+    <script src="./js/strategy.js?v=20260220a"></script>
+  </body>
+</html>
