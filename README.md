@@ -90,13 +90,13 @@ The UI supports **English** and **Traditional Chinese (Hong Kong)** with a one-c
 ```mermaid
 flowchart LR
   user[User Browser]
-  frontend[Frontend UI\nDashboard / Ticket / Strategy / Insights]
-  api[FastAPI Backend\nbackend/main.py]
-  rules[Rules & Combinatorics\ncore/rules.py + core/combinatorics.py]
-  analytics[Analytics & Backtest\ncore/analytics.py + core/strategy.py + core/record_analytics.py]
-  history[History Data\nlottolyzer_mark_six_history.json]
-  derived[Derived Data\nlottolyzer_related_data.json]
-  ai[AI Layer\ncore/ai_service.py (OpenRouter)]
+  frontend[Frontend UI]
+  api[FastAPI Backend]
+  rules[Rules and Combinatorics]
+  analytics[Analytics and Backtest]
+  history[History Data]
+  derived[Derived Data]
+  ai[AI Layer OpenRouter]
 
   user --> frontend
   frontend --> api
